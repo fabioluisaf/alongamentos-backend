@@ -1,0 +1,40 @@
+package com.fabioluisaf.alongamentos.usuarios.model;
+
+import java.time.Instant;
+
+import com.fabioluisaf.alongamentos.shared.model.EntidadeBase;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "usuarios")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class Usuario extends EntidadeBase {
+
+	@Column(nullable = false, length = 50)
+	private String provedor;
+
+	@Column(nullable = false)
+	private String sujeito;
+
+	@Column(nullable = false)
+	@Setter
+	private String nome;
+
+	@Column(name = "criado_em", nullable = false, updatable = false)
+	private Instant criadoEm;
+
+	public Usuario(String provedor, String sujeito, String nome, Instant criadoEm) {
+		this.provedor = provedor;
+		this.sujeito = sujeito;
+		this.nome = nome;
+		this.criadoEm = criadoEm;
+	}
+}
