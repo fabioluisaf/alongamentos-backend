@@ -98,7 +98,7 @@ class AlongamentosIntegracaoTest {
 	void listaOCatalogoBaseNaOrdemComAreasEImagens() throws Exception {
 		mvc.perform(como(ana, get("/catalogo")))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.dados", hasSize(102)))
+				.andExpect(jsonPath("$.dados", hasSize(103)))
 				.andExpect(jsonPath("$.dados[0].codigo").value("inclinacao-lateral-pescoco"))
 				.andExpect(jsonPath("$.dados[0].area").value("PESCOCO"))
 				.andExpect(jsonPath("$.dados[0].imagem").value(false))
