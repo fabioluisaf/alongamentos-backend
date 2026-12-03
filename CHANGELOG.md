@@ -1,5 +1,8 @@
 # Changelog
 
+## Não lançado
+- Três itens novos no catálogo (migration V5), que passa a ter 106: em Ombros, "Bastão por cima da cabeça" e "Bastão por baixo, atrás do corpo" (mobilidade com bastão ou elástico, por repetições); em Virilha, "Meio sapo", logo depois do sapo (uma perna dobrada como no sapo e a outra estendida para o lado, um lado de cada vez).
+
 ## 1.0.0
 - Primeira versão em produção (Spring Boot 4.1.3, migrations V1 a V4).
 - Catálogo com 103 alongamentos em 14 áreas do corpo, com nome, descrição, medida (tempo ou repetições), lados (completo ou unilateral) e meta (`GET /catalogo`, `GET /catalogo/areas`, `GET /catalogo/{codigo}`).
