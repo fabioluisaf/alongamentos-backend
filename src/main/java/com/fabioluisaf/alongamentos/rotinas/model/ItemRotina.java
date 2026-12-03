@@ -1,7 +1,11 @@
 package com.fabioluisaf.alongamentos.rotinas.model;
 
+import com.fabioluisaf.alongamentos.catalogo.model.Medida;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,4 +20,12 @@ public class ItemRotina {
 	private String alongamentoCodigo;
 
 	private Integer meta;
+
+	@Enumerated(EnumType.STRING)
+	@Column(length = 20)
+	private Medida medida;
+
+	public ItemRotina(String alongamentoCodigo, Integer meta) {
+		this(alongamentoCodigo, meta, null);
+	}
 }

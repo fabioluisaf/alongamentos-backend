@@ -170,6 +170,7 @@ class AlongamentosIntegracaoTest {
 				.andExpect(jsonPath("$.dados.etapas[0].alongamento.imagem").value(true))
 				.andExpect(jsonPath("$.dados.etapas[0].meta").value(45))
 				.andExpect(jsonPath("$.dados.etapas[0].metaPersonalizada").value(true))
+				.andExpect(jsonPath("$.dados.etapas[1].medida").value("TEMPO"))
 				.andExpect(jsonPath("$.dados.etapas[1].metaPersonalizada").value(false))
 				.andReturn();
 		final var id = mapper.readTree(resposta.getResponse().getContentAsString()).path("dados").path("id").asString();
@@ -188,6 +189,25 @@ class AlongamentosIntegracaoTest {
 
 		mvc.perform(como(ana, delete("/rotinas/" + id))).andExpect(status().isNoContent());
 		mvc.perform(como(ana, get("/rotinas"))).andExpect(jsonPath("$.dados", hasSize(0)));
+	}
+
+	@Test
+	void trocaAMedidaSoNaRotina() throws Exception {
+		mvc.perform(como(ana, post("/rotinas")).contentType(MediaType.APPLICATION_JSON).content("""
+				{"nome":"Mobilidade","itens":[{"alongamento":"pombo","meta":8,"medida":"REPETICOES"}]}
+				"""))
+				.andExpect(status().isCreated())
+				.andExpect(jsonPath("$.dados.segundos").value(0))
+				.andExpect(jsonPath("$.dados.etapas[0].medida").value("REPETICOES"))
+				.andExpect(jsonPath("$.dados.etapas[0].meta").value(8))
+				.andExpect(jsonPath("$.dados.etapas[0].metaPersonalizada").value(true))
+				.andExpect(jsonPath("$.dados.etapas[0].alongamento.medida").value("TEMPO"));
+
+		mvc.perform(como(ana, post("/rotinas")).contentType(MediaType.APPLICATION_JSON).content("""
+				{"nome":"Mobilidade","itens":[{"alongamento":"pombo","medida":"REPETICOES"}]}
+				"""))
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.dados.mensagem").value("ERRO_DE_VALIDACAO"));
 	}
 
 	@Test

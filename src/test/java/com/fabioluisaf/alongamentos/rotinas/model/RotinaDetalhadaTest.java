@@ -45,4 +45,21 @@ class RotinaDetalhadaTest {
 		assertFalse(detalhada.etapas().get(2).metaPersonalizada());
 		assertEquals(45 * 2 + 30, detalhada.segundos());
 	}
+
+	@Test
+	void usaAMedidaDaRotinaNaMetaENoTempoEstimado() {
+		final var rotina = new Rotina();
+
+		rotina.setNome("Mobilidade");
+		rotina.substituirItens(List.of(
+				new ItemRotina("pombo", 8, Medida.REPETICOES),
+				new ItemRotina("circulos", 20, Medida.TEMPO),
+				new ItemRotina("borboleta", 30, Medida.TEMPO)));
+
+		final var etapas = RotinaDetalhada.de(rotina, CATALOGO).etapas();
+
+		assertEquals(List.of(Medida.REPETICOES, Medida.TEMPO, Medida.TEMPO), etapas.stream().map(EtapaRotina::medida).toList());
+		assertEquals(List.of(true, true, false), etapas.stream().map(EtapaRotina::metaPersonalizada).toList());
+		assertEquals(0 + 20 + 30, RotinaDetalhada.de(rotina, CATALOGO).segundos());
+	}
 }

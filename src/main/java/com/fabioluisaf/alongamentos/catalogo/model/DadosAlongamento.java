@@ -15,7 +15,7 @@ public record DadosAlongamento(String nome, String descricao, Medida medida, Lad
 		}
 	}
 
-	public int segundosPara(int metaDesejada) {
-		return medida == Medida.TEMPO ? metaDesejada * lados.getExecucoes() : 0;
+	public int segundosPara(Medida medidaDesejada, int metaDesejada) {
+		return medidaDesejada == Medida.TEMPO ? metaDesejada * lados.getExecucoes() : 0;
 	}
 }
