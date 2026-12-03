@@ -1,6 +1,6 @@
 # Changelog
 
-## Não lançado
+## 1.1.0
 - Três itens novos no catálogo (migration V5), que passa a ter 106: em Ombros, "Bastão por cima da cabeça" e "Bastão por baixo, atrás do corpo" (mobilidade com bastão ou elástico, por repetições); em Virilha, "Meio sapo", logo depois do sapo (uma perna dobrada como no sapo e a outra estendida para o lado, um lado de cada vez).
 
 ## 1.0.0
