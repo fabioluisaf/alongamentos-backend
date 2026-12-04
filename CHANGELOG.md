@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.1
+- Limpeza interna: testes dos services de catálogo, foto, rotina e capa; `Rotina` e as entidades sem setters; a escolha entre a foto do usuário e a imagem base saiu do controller para o service. Sem mudança na API nem no banco.
+
 ## 1.2.0
 - Capa da rotina (migration V6): foto enviada pelo usuário (`PUT /rotinas/{id}/capa`, multipart, até 1 MB, PNG, JPEG ou WebP) ou ícone (`PUT /rotinas/{id}/icone`); `DELETE /rotinas/{id}/capa` remove. A rotina traz `icone` e `capaVersao`, e `GET /rotinas/{id}/capa` serve a foto.
 - Lados escolhidos na rotina (migration V7): cada item da rotina pode ser completo ou unilateral (`lados`), só junto de uma meta própria. O tempo estimado da rotina usa os lados escolhidos.
