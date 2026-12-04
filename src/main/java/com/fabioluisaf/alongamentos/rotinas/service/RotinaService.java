@@ -71,7 +71,7 @@ public class RotinaService {
 		final var itens = request.itensDaRotina();
 
 		catalogoService.exigirExistentes(itens.stream().map(ItemRotina::getAlongamentoCodigo).toList());
-		rotina.setNome(request.nome().strip());
+		rotina.renomear(request.nome().strip());
 		rotina.substituirItens(itens);
 	}
 }

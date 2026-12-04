@@ -16,12 +16,10 @@ import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
 @Table(name = "rotinas")
 @Getter
-@Setter
 @NoArgsConstructor
 public class Rotina extends EntidadeDoUsuario {
 
@@ -39,6 +37,10 @@ public class Rotina extends EntidadeDoUsuario {
 
 	@Column(name = "capa_versao")
 	private Long capaVersao;
+
+	public void renomear(String novoNome) {
+		nome = novoNome;
+	}
 
 	public void usarFoto(long versao) {
 		icone = null;

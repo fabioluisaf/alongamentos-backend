@@ -76,7 +76,7 @@ class RotinaServiceTest {
 		final var id = UUID.randomUUID();
 		final var rotina = new Rotina();
 
-		rotina.setNome("Antiga");
+		rotina.renomear("Antiga");
 		rotina.substituirItens(List.of(new ItemRotina("pombo", null)));
 		when(repository.findById(id)).thenReturn(Optional.of(rotina));
 
@@ -115,8 +115,8 @@ class RotinaServiceTest {
 		final var manha = new Rotina();
 		final var noite = new Rotina();
 
-		manha.setNome("Manhã");
-		noite.setNome("Noite");
+		manha.renomear("Manhã");
+		noite.renomear("Noite");
 		when(repository.findAllByOrderByNome()).thenReturn(List.of(manha, noite));
 
 		assertEquals(List.of("Manhã", "Noite"), service.listar().stream().map(rotina -> rotina.nome()).toList());

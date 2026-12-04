@@ -31,7 +31,7 @@ class RotinaDetalhadaTest {
 	void usaAMetaDaRotinaQuandoTrocadaEADoCatalogoNosDemais() {
 		final var rotina = new Rotina();
 
-		rotina.setNome("Noite");
+		rotina.renomear("Noite");
 		rotina.substituirItens(List.of(
 				new ItemRotina("pombo", 45),
 				new ItemRotina("borboleta", null),
@@ -50,7 +50,7 @@ class RotinaDetalhadaTest {
 	void usaAMedidaDaRotinaNaMetaENoTempoEstimado() {
 		final var rotina = new Rotina();
 
-		rotina.setNome("Mobilidade");
+		rotina.renomear("Mobilidade");
 		rotina.substituirItens(List.of(
 				new ItemRotina("pombo", 8, Medida.REPETICOES),
 				new ItemRotina("circulos", 20, Medida.TEMPO),
@@ -67,7 +67,7 @@ class RotinaDetalhadaTest {
 	void usaOsLadosDaRotinaNaMetaENoTempoEstimado() {
 		final var rotina = new Rotina();
 
-		rotina.setNome("Lados");
+		rotina.renomear("Lados");
 		rotina.substituirItens(List.of(
 				new ItemRotina("pombo", 30, Medida.TEMPO, Lados.COMPLETO),
 				new ItemRotina("borboleta", 30, Medida.TEMPO, Lados.UNILATERAL)));
