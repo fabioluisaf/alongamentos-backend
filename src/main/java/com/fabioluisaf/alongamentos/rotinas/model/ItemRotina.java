@@ -1,5 +1,6 @@
 package com.fabioluisaf.alongamentos.rotinas.model;
 
+import com.fabioluisaf.alongamentos.catalogo.model.Lados;
 import com.fabioluisaf.alongamentos.catalogo.model.Medida;
 
 import jakarta.persistence.Column;
@@ -25,7 +26,15 @@ public class ItemRotina {
 	@Column(length = 20)
 	private Medida medida;
 
+	@Enumerated(EnumType.STRING)
+	@Column(length = 20)
+	private Lados lados;
+
 	public ItemRotina(String alongamentoCodigo, Integer meta) {
-		this(alongamentoCodigo, meta, null);
+		this(alongamentoCodigo, meta, null, null);
+	}
+
+	public ItemRotina(String alongamentoCodigo, Integer meta, Medida medida) {
+		this(alongamentoCodigo, meta, medida, null);
 	}
 }

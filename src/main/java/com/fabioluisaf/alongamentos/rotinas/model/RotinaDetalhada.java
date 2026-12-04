@@ -7,14 +7,15 @@ import java.util.UUID;
 
 import com.fabioluisaf.alongamentos.catalogo.model.AlongamentoDoCatalogo;
 
-public record RotinaDetalhada(UUID id, String nome, List<EtapaRotina> etapas) {
+public record RotinaDetalhada(UUID id, String nome, String icone, Long capaVersao, List<EtapaRotina> etapas) {
 
 	public static RotinaDetalhada de(Rotina rotina, Map<String, AlongamentoDoCatalogo> catalogo) {
 		final var etapas = rotina.getItens().stream()
 				.map(item -> EtapaRotina.de(item, Objects.requireNonNull(catalogo.get(item.getAlongamentoCodigo()))))
 				.toList();
 
-		return new RotinaDetalhada(rotina.getId(), rotina.getNome(), etapas);
+		return new RotinaDetalhada(
+				rotina.getId(), rotina.getNome(), rotina.getIcone(), rotina.getCapaVersao(), etapas);
 	}
 
 	public int segundos() {

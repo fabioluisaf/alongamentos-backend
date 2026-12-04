@@ -62,4 +62,20 @@ class RotinaDetalhadaTest {
 		assertEquals(List.of(true, true, false), etapas.stream().map(EtapaRotina::metaPersonalizada).toList());
 		assertEquals(0 + 20 + 30, RotinaDetalhada.de(rotina, CATALOGO).segundos());
 	}
+
+	@Test
+	void usaOsLadosDaRotinaNaMetaENoTempoEstimado() {
+		final var rotina = new Rotina();
+
+		rotina.setNome("Lados");
+		rotina.substituirItens(List.of(
+				new ItemRotina("pombo", 30, Medida.TEMPO, Lados.COMPLETO),
+				new ItemRotina("borboleta", 30, Medida.TEMPO, Lados.UNILATERAL)));
+
+		final var detalhada = RotinaDetalhada.de(rotina, CATALOGO);
+
+		assertEquals(List.of(Lados.COMPLETO, Lados.UNILATERAL), detalhada.etapas().stream().map(EtapaRotina::lados).toList());
+		assertEquals(List.of(true, true), detalhada.etapas().stream().map(EtapaRotina::metaPersonalizada).toList());
+		assertEquals(30 + 30 * 2, detalhada.segundos());
+	}
 }
