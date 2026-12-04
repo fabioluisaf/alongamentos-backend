@@ -34,6 +34,27 @@ public class Rotina extends EntidadeDoUsuario {
 	@BatchSize(size = 100)
 	private List<ItemRotina> itens = new ArrayList<>();
 
+	@Column(length = 40)
+	private String icone;
+
+	@Column(name = "capa_versao")
+	private Long capaVersao;
+
+	public void usarFoto(long versao) {
+		icone = null;
+		capaVersao = versao;
+	}
+
+	public void usarIcone(String novoIcone) {
+		icone = novoIcone;
+		capaVersao = null;
+	}
+
+	public void removerCapa() {
+		icone = null;
+		capaVersao = null;
+	}
+
 	public void substituirItens(List<ItemRotina> novosItens) {
 		itens.clear();
 		itens.addAll(novosItens);

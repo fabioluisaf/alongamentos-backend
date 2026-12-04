@@ -3,6 +3,7 @@ package com.fabioluisaf.alongamentos;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -21,7 +22,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
@@ -243,6 +246,53 @@ class AlongamentosIntegracaoTest {
 				{"nome":"Noite","itens":[{"alongamento":"pombo","meta":0}]}
 				"""))
 				.andExpect(status().isBadRequest());
+	}
+
+	@Test
+	void capaDaRotinaEhFotoOuIconeSoDoDono() throws Exception {
+		final var resposta = mvc.perform(como(ana, post("/rotinas")).contentType(MediaType.APPLICATION_JSON).content("""
+				{"nome":"Noite","itens":[]}
+				"""))
+				.andExpect(jsonPath("$.dados.icone").doesNotExist())
+				.andExpect(jsonPath("$.dados.capaVersao").doesNotExist())
+				.andReturn();
+		final var id = mapper.readTree(resposta.getResponse().getContentAsString()).path("dados").path("id").asString();
+		final var jpeg = new byte[] { (byte) 0xFF, (byte) 0xD8, (byte) 0xFF, 1, 2 };
+
+		mvc.perform(como(ana, put("/rotinas/" + id + "/icone")).contentType(MediaType.APPLICATION_JSON)
+				.content("{\"icone\":\"lua\"}"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.dados.icone").value("lua"));
+		mvc.perform(como(ana, get("/rotinas/" + id + "/capa"))).andExpect(status().isNotFound());
+
+		mvc.perform(como(ana, multipart(HttpMethod.PUT, "/rotinas/" + id + "/capa")
+				.file(new MockMultipartFile("arquivo", "capa.jpg", "image/jpeg", jpeg))))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.dados.icone").doesNotExist())
+				.andExpect(jsonPath("$.dados.capaVersao").isNumber());
+		mvc.perform(como(ana, get("/rotinas/" + id + "/capa")))
+				.andExpect(status().isOk())
+				.andExpect(content().contentType("image/jpeg"))
+				.andExpect(content().bytes(jpeg))
+				.andExpect(header().string("Cache-Control", "max-age=2592000, private"));
+		mvc.perform(como(bia, get("/rotinas/" + id + "/capa"))).andExpect(status().isNotFound());
+		mvc.perform(como(bia, put("/rotinas/" + id + "/icone")).contentType(MediaType.APPLICATION_JSON)
+				.content("{\"icone\":\"sol\"}"))
+				.andExpect(status().isNotFound());
+
+		mvc.perform(como(ana, multipart(HttpMethod.PUT, "/rotinas/" + id + "/capa")
+				.file(new MockMultipartFile("arquivo", "capa.txt", "text/plain", new byte[] { 1, 2, 3 }))))
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.dados.mensagem").value("FORMATO_IMAGEM_INVALIDO"));
+		mvc.perform(como(ana, put("/rotinas/" + id + "/icone")).contentType(MediaType.APPLICATION_JSON)
+				.content("{\"icone\":\"Lua Cheia\"}"))
+				.andExpect(status().isBadRequest());
+
+		mvc.perform(como(ana, delete("/rotinas/" + id + "/capa")))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.dados.capaVersao").doesNotExist());
+		mvc.perform(como(ana, get("/rotinas/" + id + "/capa"))).andExpect(status().isNotFound());
+		mvc.perform(como(ana, delete("/rotinas/" + id))).andExpect(status().isNoContent());
 	}
 
 	@Test

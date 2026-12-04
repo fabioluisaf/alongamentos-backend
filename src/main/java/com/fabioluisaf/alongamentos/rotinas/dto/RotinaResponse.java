@@ -6,12 +6,21 @@ import java.util.UUID;
 
 import com.fabioluisaf.alongamentos.rotinas.model.RotinaDetalhada;
 
-public record RotinaResponse(UUID id, String nome, int segundos, List<EtapaRotinaResponse> etapas) {
+public record RotinaResponse(
+	UUID id,
+	String nome,
+	String icone,
+	Long capaVersao,
+	int segundos,
+	List<EtapaRotinaResponse> etapas
+) {
 
 	public static RotinaResponse from(RotinaDetalhada rotina, Set<String> comImagem) {
 		return new RotinaResponse(
 				rotina.id(),
 				rotina.nome(),
+				rotina.icone(),
+				rotina.capaVersao(),
 				rotina.segundos(),
 				rotina.etapas().stream().map(etapa -> EtapaRotinaResponse.from(etapa, comImagem)).toList()
 		);

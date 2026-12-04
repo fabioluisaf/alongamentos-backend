@@ -1,8 +1,11 @@
 package com.fabioluisaf.alongamentos.rotinas.controller;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.http.CacheControl;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,12 +14,16 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.fabioluisaf.alongamentos.catalogo.imagens.ImagensAlongamentos;
+import com.fabioluisaf.alongamentos.rotinas.dto.IconeRotinaBody;
 import com.fabioluisaf.alongamentos.rotinas.dto.RotinaResponse;
 import com.fabioluisaf.alongamentos.rotinas.dto.SalvarRotinaBody;
 import com.fabioluisaf.alongamentos.rotinas.model.RotinaDetalhada;
+import com.fabioluisaf.alongamentos.rotinas.service.CapaRotinaService;
 import com.fabioluisaf.alongamentos.rotinas.service.RotinaService;
 import com.fabioluisaf.alongamentos.shared.dto.ApiResponse;
 import com.fabioluisaf.alongamentos.shared.presentation.ApiResponsePresenter;
@@ -29,7 +36,10 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class RotinaController {
 
+	private static final CacheControl CACHE_DA_CAPA = CacheControl.maxAge(Duration.ofDays(30)).cachePrivate();
+
 	private final RotinaService service;
+	private final CapaRotinaService capaService;
 	private final ImagensAlongamentos imagens;
 	private final ApiResponsePresenter presenter;
 
@@ -64,6 +74,37 @@ public class RotinaController {
 		service.excluir(id);
 
 		return ResponseEntity.noContent().build();
+	}
+
+	@GetMapping("/{id}/capa")
+	public ResponseEntity<byte[]> buscarCapa(@PathVariable UUID id) {
+		final var capa = capaService.buscarFoto(id);
+
+		return ResponseEntity.ok()
+				.contentType(MediaType.parseMediaType(capa.getTipo()))
+				.cacheControl(CACHE_DA_CAPA)
+				.body(capa.getConteudo());
+	}
+
+	@PutMapping(path = "/{id}/capa", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	public ApiResponse<RotinaResponse> usarFoto(@PathVariable UUID id, @RequestParam("arquivo") MultipartFile arquivo) {
+		capaService.usarFoto(id, arquivo);
+
+		return presenter.apresentar(responder(service.buscar(id)));
+	}
+
+	@PutMapping("/{id}/icone")
+	public ApiResponse<RotinaResponse> usarIcone(@PathVariable UUID id, @Valid @RequestBody IconeRotinaBody request) {
+		capaService.usarIcone(id, request.icone());
+
+		return presenter.apresentar(responder(service.buscar(id)));
+	}
+
+	@DeleteMapping("/{id}/capa")
+	public ApiResponse<RotinaResponse> removerCapa(@PathVariable UUID id) {
+		capaService.removerCapa(id);
+
+		return presenter.apresentar(responder(service.buscar(id)));
 	}
 
 	private RotinaResponse responder(RotinaDetalhada rotina) {
