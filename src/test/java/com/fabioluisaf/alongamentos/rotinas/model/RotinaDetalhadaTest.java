@@ -24,7 +24,7 @@ class RotinaDetalhadaTest {
 
 	private static AlongamentoDoCatalogo alongamento(String codigo, Medida medida, Lados lados, int meta) {
 		return new AlongamentoDoCatalogo(
-				codigo, AreaCorporal.GLUTEOS, new DadosAlongamento(codigo, "x", medida, lados, meta), false);
+				codigo, AreaCorporal.GLUTEOS, new DadosAlongamento(codigo, "x", medida, lados, meta), false, null);
 	}
 
 	@Test

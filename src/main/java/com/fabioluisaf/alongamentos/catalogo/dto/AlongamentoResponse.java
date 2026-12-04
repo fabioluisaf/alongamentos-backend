@@ -16,7 +16,8 @@ public record AlongamentoResponse(
 	Lados lados,
 	int meta,
 	boolean personalizado,
-	boolean imagem
+	boolean imagem,
+	Long fotoVersao
 ) {
 	public static AlongamentoResponse from(AlongamentoDoCatalogo alongamento, Set<String> comImagem) {
 		final var dados = alongamento.dados();
@@ -30,7 +31,8 @@ public record AlongamentoResponse(
 				dados.lados(),
 				dados.meta(),
 				alongamento.personalizado(),
-				comImagem.contains(alongamento.codigo())
+				alongamento.fotoVersao() != null || comImagem.contains(alongamento.codigo()),
+				alongamento.fotoVersao()
 		);
 	}
 }

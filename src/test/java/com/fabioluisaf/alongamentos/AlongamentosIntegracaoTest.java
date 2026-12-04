@@ -296,6 +296,38 @@ class AlongamentosIntegracaoTest {
 	}
 
 	@Test
+	void fotoDoAlongamentoValeSoParaQuemTrocou() throws Exception {
+		final var jpeg = new byte[] { (byte) 0xFF, (byte) 0xD8, (byte) 0xFF, 7, 8 };
+
+		mvc.perform(como(ana, multipart(HttpMethod.PUT, "/catalogo/pombo/foto")
+				.file(new MockMultipartFile("arquivo", "foto.jpg", "image/jpeg", jpeg))))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.dados.personalizado").value(true))
+				.andExpect(jsonPath("$.dados.imagem").value(true))
+				.andExpect(jsonPath("$.dados.fotoVersao").isNumber());
+		mvc.perform(como(ana, get("/catalogo/pombo/imagem")))
+				.andExpect(status().isOk())
+				.andExpect(content().contentType("image/jpeg"))
+				.andExpect(content().bytes(jpeg));
+		mvc.perform(como(bia, get("/catalogo/pombo")))
+				.andExpect(jsonPath("$.dados.fotoVersao").doesNotExist());
+		mvc.perform(como(bia, get("/catalogo/pombo/imagem")))
+				.andExpect(content().contentType("image/webp"));
+
+		mvc.perform(como(ana, multipart(HttpMethod.PUT, "/catalogo/pombo/foto")
+				.file(new MockMultipartFile("arquivo", "foto.txt", "text/plain", new byte[] { 1, 2, 3 }))))
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.dados.mensagem").value("FORMATO_IMAGEM_INVALIDO"));
+
+		mvc.perform(como(ana, delete("/catalogo/pombo/foto")))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.dados.personalizado").value(false))
+				.andExpect(jsonPath("$.dados.fotoVersao").doesNotExist());
+		mvc.perform(como(ana, get("/catalogo/pombo/imagem")))
+				.andExpect(content().contentType("image/webp"));
+	}
+
+	@Test
 	void serveAImagemDoAlongamento() throws Exception {
 		mvc.perform(como(ana, get("/catalogo/pombo/imagem")))
 				.andExpect(status().isOk())

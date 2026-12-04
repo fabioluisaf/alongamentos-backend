@@ -38,6 +38,9 @@ public class Personalizacao extends EntidadeDoUsuario {
 
 	private Integer meta;
 
+	@Column(name = "foto_versao")
+	private Long fotoVersao;
+
 	public Personalizacao(String alongamentoCodigo) {
 		this.alongamentoCodigo = alongamentoCodigo;
 	}
@@ -51,7 +54,16 @@ public class Personalizacao extends EntidadeDoUsuario {
 	}
 
 	public boolean vazia() {
-		return nome == null && descricao == null && medida == null && lados == null && meta == null;
+		return nome == null && descricao == null && medida == null && lados == null && meta == null
+				&& fotoVersao == null;
+	}
+
+	public void usarFoto(long versao) {
+		fotoVersao = versao;
+	}
+
+	public void removerFoto() {
+		fotoVersao = null;
 	}
 
 	public DadosAlongamento aplicarEm(DadosAlongamento base) {
