@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+- Capa da rotina (migration V6): foto enviada pelo usuário (`PUT /rotinas/{id}/capa`, multipart, até 1 MB, PNG, JPEG ou WebP) ou ícone (`PUT /rotinas/{id}/icone`); `DELETE /rotinas/{id}/capa` remove. A rotina traz `icone` e `capaVersao`, e `GET /rotinas/{id}/capa` serve a foto.
+- Lados escolhidos na rotina (migration V7): cada item da rotina pode ser completo ou unilateral (`lados`), só junto de uma meta própria. O tempo estimado da rotina usa os lados escolhidos.
+- Foto do alongamento só do usuário (migration V8): `PUT /catalogo/{codigo}/foto` troca e `DELETE /catalogo/{codigo}/foto` volta à original. `GET /catalogo/{codigo}/imagem` serve a foto do usuário quando existe, e o alongamento traz `fotoVersao` para o front versionar o endereço. Voltar ao original (`DELETE /catalogo/{codigo}/personalizacao`) também remove a foto.
+- Erros de imagem com códigos comuns à capa e à foto: `IMAGEM_OBRIGATORIA`, `IMAGEM_MUITO_GRANDE` e `FORMATO_IMAGEM_INVALIDO`.
+
 ## 1.1.0
 - Três itens novos no catálogo (migration V5), que passa a ter 106: em Ombros, "Bastão por cima da cabeça" e "Bastão por baixo, atrás do corpo" (mobilidade com bastão ou elástico, por repetições); em Virilha, "Meio sapo", logo depois do sapo (uma perna dobrada como no sapo e a outra estendida para o lado, um lado de cada vez).
 
