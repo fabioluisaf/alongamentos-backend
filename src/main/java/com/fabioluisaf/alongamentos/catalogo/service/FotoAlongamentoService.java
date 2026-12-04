@@ -3,11 +3,15 @@ package com.fabioluisaf.alongamentos.catalogo.service;
 import java.time.Clock;
 import java.util.Optional;
 
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.fabioluisaf.alongamentos.catalogo.exception.AlongamentoNaoEncontradoException;
+import com.fabioluisaf.alongamentos.catalogo.imagens.ImagemAlongamento;
+import com.fabioluisaf.alongamentos.catalogo.imagens.ImagensAlongamentos;
 import com.fabioluisaf.alongamentos.catalogo.model.Alongamento;
 import com.fabioluisaf.alongamentos.catalogo.model.AlongamentoDoCatalogo;
 import com.fabioluisaf.alongamentos.catalogo.model.FotoAlongamento;
@@ -27,12 +31,14 @@ public class FotoAlongamentoService {
 	private final AlongamentoRepository alongamentoRepository;
 	private final PersonalizacaoRepository personalizacaoRepository;
 	private final FotoAlongamentoRepository fotoRepository;
+	private final ImagensAlongamentos imagens;
 	private final Clock relogio;
 
-	public Optional<FotoAlongamento> buscar(String codigo) {
-		return personalizacaoRepository.findByAlongamentoCodigo(codigo)
-				.filter(personalizacao -> personalizacao.getFotoVersao() != null)
-				.flatMap(personalizacao -> fotoRepository.findById(personalizacao.getId()));
+	public Optional<ImagemAlongamento> buscarImagem(String codigo) {
+		return buscarFoto(codigo)
+				.map(foto -> new ImagemAlongamento(
+						new ByteArrayResource(foto.getConteudo()), MediaType.parseMediaType(foto.getTipo())))
+				.or(() -> imagens.buscar(codigo));
 	}
 
 	@Transactional
@@ -67,6 +73,12 @@ public class FotoAlongamentoService {
 		if (personalizacao.vazia()) {
 			personalizacaoRepository.delete(personalizacao);
 		}
+	}
+
+	private Optional<FotoAlongamento> buscarFoto(String codigo) {
+		return personalizacaoRepository.findByAlongamentoCodigo(codigo)
+				.filter(personalizacao -> personalizacao.getFotoVersao() != null)
+				.flatMap(personalizacao -> fotoRepository.findById(personalizacao.getId()));
 	}
 
 	private Alongamento exigir(String codigo) {

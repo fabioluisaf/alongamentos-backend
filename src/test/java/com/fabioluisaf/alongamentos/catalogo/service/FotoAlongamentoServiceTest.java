@@ -22,10 +22,14 @@ import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import com.fabioluisaf.alongamentos.catalogo.exception.AlongamentoNaoEncontradoException;
+import com.fabioluisaf.alongamentos.catalogo.imagens.ImagemAlongamento;
+import com.fabioluisaf.alongamentos.catalogo.imagens.ImagensAlongamentos;
 import com.fabioluisaf.alongamentos.catalogo.model.Alongamento;
 import com.fabioluisaf.alongamentos.catalogo.model.AreaCorporal;
 import com.fabioluisaf.alongamentos.catalogo.model.DadosAlongamento;
@@ -50,6 +54,7 @@ class FotoAlongamentoServiceTest {
 	private AlongamentoRepository alongamentoRepository;
 	private PersonalizacaoRepository personalizacaoRepository;
 	private FotoAlongamentoRepository fotoRepository;
+	private ImagensAlongamentos imagens;
 	private FotoAlongamentoService service;
 
 	@BeforeEach
@@ -57,28 +62,41 @@ class FotoAlongamentoServiceTest {
 		alongamentoRepository = mock(AlongamentoRepository.class);
 		personalizacaoRepository = mock(PersonalizacaoRepository.class);
 		fotoRepository = mock(FotoAlongamentoRepository.class);
-		service = new FotoAlongamentoService(alongamentoRepository, personalizacaoRepository, fotoRepository,
+		imagens = mock(ImagensAlongamentos.class);
+		service = new FotoAlongamentoService(alongamentoRepository, personalizacaoRepository, fotoRepository, imagens,
 				Clock.fixed(Instant.ofEpochMilli(AGORA), ZoneOffset.UTC));
 		when(alongamentoRepository.findById("pombo"))
 				.thenReturn(Optional.of(new Alongamento("pombo", AreaCorporal.OMBROS, 1, POMBO)));
 	}
 
 	@Test
-	void buscaAFotoSoQuandoAPersonalizacaoTemVersao() {
-		final var semFoto = salva(new Personalizacao("pombo"));
+	void imagemEhAFotoDoUsuarioAntesDaImagemBase() {
 		final var comFoto = salva(new Personalizacao("gato"));
-		final var foto = new FotoAlongamento(comFoto.getId(), new ImagemEnviada(PNG, "image/png"));
+		final var base = new ImagemAlongamento(new ByteArrayResource(new byte[] { 2 }), MediaType.IMAGE_JPEG);
 
 		comFoto.usarFoto(AGORA);
-		when(personalizacaoRepository.findByAlongamentoCodigo("pombo")).thenReturn(Optional.of(semFoto));
 		when(personalizacaoRepository.findByAlongamentoCodigo("gato")).thenReturn(Optional.of(comFoto));
-		when(personalizacaoRepository.findByAlongamentoCodigo("sapo")).thenReturn(Optional.empty());
-		when(fotoRepository.findById(comFoto.getId())).thenReturn(Optional.of(foto));
+		when(fotoRepository.findById(comFoto.getId()))
+				.thenReturn(Optional.of(new FotoAlongamento(comFoto.getId(), new ImagemEnviada(PNG, "image/png"))));
+		when(imagens.buscar("gato")).thenReturn(Optional.of(base));
 
-		assertEquals(Optional.empty(), service.buscar("pombo"));
-		assertEquals(Optional.of(foto), service.buscar("gato"));
-		assertEquals(Optional.empty(), service.buscar("sapo"));
-		verify(fotoRepository, never()).findById(semFoto.getId());
+		final var imagem = service.buscarImagem("gato").orElseThrow();
+
+		assertEquals(MediaType.IMAGE_PNG, imagem.tipo());
+		assertArrayEquals(PNG, ((ByteArrayResource) imagem.conteudo()).getByteArray());
+	}
+
+	@Test
+	void imagemCaiNaBaseSemFotoDoUsuario() {
+		final var semFoto = salva(new Personalizacao("pombo"));
+		final var base = new ImagemAlongamento(new ByteArrayResource(new byte[] { 2 }), MediaType.IMAGE_JPEG);
+
+		when(personalizacaoRepository.findByAlongamentoCodigo("pombo")).thenReturn(Optional.of(semFoto));
+		when(imagens.buscar("pombo")).thenReturn(Optional.of(base));
+
+		assertEquals(Optional.of(base), service.buscarImagem("pombo"));
+		assertEquals(Optional.empty(), service.buscarImagem("sapo"));
+		verify(fotoRepository, never()).findById(any());
 	}
 
 	@Test

@@ -4,7 +4,6 @@ import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 
-import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.CacheControl;
 import org.springframework.http.MediaType;
@@ -22,7 +21,6 @@ import org.springframework.web.multipart.MultipartFile;
 import com.fabioluisaf.alongamentos.catalogo.dto.AlongamentoResponse;
 import com.fabioluisaf.alongamentos.catalogo.dto.AreaResponse;
 import com.fabioluisaf.alongamentos.catalogo.dto.SalvarAlongamentoBody;
-import com.fabioluisaf.alongamentos.catalogo.imagens.ImagemAlongamento;
 import com.fabioluisaf.alongamentos.catalogo.imagens.ImagensAlongamentos;
 import com.fabioluisaf.alongamentos.catalogo.model.AlongamentoDoCatalogo;
 import com.fabioluisaf.alongamentos.catalogo.model.AreaCorporal;
@@ -79,10 +77,7 @@ public class CatalogoController {
 
 	@GetMapping("/{codigo}/imagem")
 	public ResponseEntity<Resource> buscarImagem(@PathVariable String codigo) {
-		return fotoService.buscar(codigo)
-				.map(foto -> new ImagemAlongamento(
-						new ByteArrayResource(foto.getConteudo()), MediaType.parseMediaType(foto.getTipo())))
-				.or(() -> imagens.buscar(codigo))
+		return fotoService.buscarImagem(codigo)
 				.map(imagem -> ResponseEntity.ok()
 						.contentType(imagem.tipo())
 						.cacheControl(CACHE_DAS_IMAGENS)
