@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.0
+- Tempo estimado da rotina (`segundos`) conta 3 s por repetição nos exercícios por repetições, dobrando nos unilaterais. Antes eles contavam 0 s. Sem mudança no banco.
+
 ## 1.2.1
 - Limpeza interna: testes dos services de catálogo, foto, rotina e capa; `Rotina` e as entidades sem setters; a escolha entre a foto do usuário e a imagem base saiu do controller para o service. Sem mudança na API nem no banco.
 
