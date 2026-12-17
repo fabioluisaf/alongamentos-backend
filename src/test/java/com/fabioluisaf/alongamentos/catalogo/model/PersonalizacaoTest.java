@@ -50,9 +50,9 @@ class PersonalizacaoTest {
 	}
 
 	@Test
-	void contaOsSegundosSoNosDeTempoEDobraNosUnilaterais() {
+	void estimaTresSegundosPorRepeticaoEDobraNosUnilaterais() {
 		assertEquals(60, BASE.segundosPara(Medida.TEMPO, 30));
-		assertEquals(0, BASE.segundosPara(Medida.REPETICOES, 30));
+		assertEquals(180, BASE.segundosPara(Medida.REPETICOES, 30));
 		assertEquals(30, new DadosAlongamento("Borboleta", "x", Medida.TEMPO, Lados.COMPLETO, 30)
 				.segundosPara(Medida.TEMPO, 30));
 	}

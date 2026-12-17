@@ -204,7 +204,7 @@ class AlongamentosIntegracaoTest {
 				{"nome":"Mobilidade","itens":[{"alongamento":"pombo","meta":8,"medida":"REPETICOES"}]}
 				"""))
 				.andExpect(status().isCreated())
-				.andExpect(jsonPath("$.dados.segundos").value(0))
+				.andExpect(jsonPath("$.dados.segundos").value(8 * 3 * 2))
 				.andExpect(jsonPath("$.dados.etapas[0].medida").value("REPETICOES"))
 				.andExpect(jsonPath("$.dados.etapas[0].meta").value(8))
 				.andExpect(jsonPath("$.dados.etapas[0].metaPersonalizada").value(true))

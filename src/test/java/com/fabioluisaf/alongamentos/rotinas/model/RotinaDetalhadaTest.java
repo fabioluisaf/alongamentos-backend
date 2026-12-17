@@ -43,7 +43,7 @@ class RotinaDetalhadaTest {
 		assertTrue(detalhada.etapas().getFirst().metaPersonalizada());
 		assertFalse(detalhada.etapas().get(1).metaPersonalizada());
 		assertFalse(detalhada.etapas().get(2).metaPersonalizada());
-		assertEquals(45 * 2 + 30, detalhada.segundos());
+		assertEquals(45 * 2 + 30 + 10 * 3, detalhada.segundos());
 	}
 
 	@Test
@@ -60,7 +60,7 @@ class RotinaDetalhadaTest {
 
 		assertEquals(List.of(Medida.REPETICOES, Medida.TEMPO, Medida.TEMPO), etapas.stream().map(EtapaRotina::medida).toList());
 		assertEquals(List.of(true, true, false), etapas.stream().map(EtapaRotina::metaPersonalizada).toList());
-		assertEquals(0 + 20 + 30, RotinaDetalhada.de(rotina, CATALOGO).segundos());
+		assertEquals(8 * 3 * 2 + 20 + 30, RotinaDetalhada.de(rotina, CATALOGO).segundos());
 	}
 
 	@Test
