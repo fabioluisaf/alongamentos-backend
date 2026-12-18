@@ -26,8 +26,8 @@ import com.fabioluisaf.alongamentos.catalogo.model.AlongamentoDoCatalogo;
 import com.fabioluisaf.alongamentos.catalogo.model.AreaCorporal;
 import com.fabioluisaf.alongamentos.catalogo.service.CatalogoService;
 import com.fabioluisaf.alongamentos.catalogo.service.FotoAlongamentoService;
-import com.fabioluisaf.alongamentos.shared.dto.ApiResponse;
-import com.fabioluisaf.alongamentos.shared.presentation.ApiResponsePresenter;
+import com.fabioluisaf.starter.resposta.ApiResponse;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

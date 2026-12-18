@@ -7,10 +7,10 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import com.fabioluisaf.alongamentos.shared.presentation.ApiResponsePresenter;
-import com.fabioluisaf.alongamentos.usuarios.identidade.IdentidadeProperties;
-import com.fabioluisaf.alongamentos.usuarios.identidade.ProvedorIdentidade;
 import com.fabioluisaf.alongamentos.usuarios.service.UsuarioService;
+import com.fabioluisaf.starter.identidade.IdentidadeProperties;
+import com.fabioluisaf.starter.identidade.ProvedorIdentidade;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

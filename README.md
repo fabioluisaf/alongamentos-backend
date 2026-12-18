@@ -6,6 +6,8 @@ Confira o [changelog](CHANGELOG.md) para acompanhar as alterações do projeto.
 
 ## Rodando localmente
 
+O build baixa o [`fab-io-spring-boot-starter`](https://github.com/fabioluisaf/fab-io-spring-boot-starter) do GitHub Packages, que pede login: veja no README dele como montar o `~/.m2/settings.xml`.
+
 Variáveis obrigatórias: `DB_URL`, `DB_USERNAME` e `DB_PASSWORD`. Com o perfil `dev`, o usuário é fixo (`dev@local`) e o Swagger fica em `/swagger`.
 
 ```

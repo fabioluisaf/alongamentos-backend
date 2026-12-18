@@ -25,8 +25,8 @@ import com.fabioluisaf.alongamentos.rotinas.dto.SalvarRotinaBody;
 import com.fabioluisaf.alongamentos.rotinas.model.RotinaDetalhada;
 import com.fabioluisaf.alongamentos.rotinas.service.CapaRotinaService;
 import com.fabioluisaf.alongamentos.rotinas.service.RotinaService;
-import com.fabioluisaf.alongamentos.shared.dto.ApiResponse;
-import com.fabioluisaf.alongamentos.shared.presentation.ApiResponsePresenter;
+import com.fabioluisaf.starter.resposta.ApiResponse;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

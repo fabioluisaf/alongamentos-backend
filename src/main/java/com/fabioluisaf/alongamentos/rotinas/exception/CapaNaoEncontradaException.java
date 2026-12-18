@@ -2,7 +2,7 @@ package com.fabioluisaf.alongamentos.rotinas.exception;
 
 import org.springframework.http.HttpStatus;
 
-import com.fabioluisaf.alongamentos.shared.exception.NegocioException;
+import com.fabioluisaf.starter.erro.NegocioException;
 
 public class CapaNaoEncontradaException extends NegocioException {
 

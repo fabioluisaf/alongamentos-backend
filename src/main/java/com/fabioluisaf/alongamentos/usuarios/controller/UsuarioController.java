@@ -4,11 +4,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.fabioluisaf.alongamentos.shared.dto.ApiResponse;
-import com.fabioluisaf.alongamentos.shared.presentation.ApiResponsePresenter;
 import com.fabioluisaf.alongamentos.usuarios.acesso.ContextoUsuario;
 import com.fabioluisaf.alongamentos.usuarios.dto.UsuarioAtualResponse;
 import com.fabioluisaf.alongamentos.usuarios.repository.UsuarioRepository;
+import com.fabioluisaf.starter.resposta.ApiResponse;
+import com.fabioluisaf.starter.resposta.ApiResponsePresenter;
 
 import lombok.RequiredArgsConstructor;
 

@@ -2,7 +2,7 @@ package com.fabioluisaf.alongamentos.usuarios.model;
 
 import java.time.Instant;
 
-import com.fabioluisaf.alongamentos.shared.model.EntidadeBase;
+import com.fabioluisaf.starter.persistencia.EntidadeBase;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

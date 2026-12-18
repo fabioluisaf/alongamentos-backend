@@ -8,9 +8,9 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
-import com.fabioluisaf.alongamentos.usuarios.identidade.IdentidadeExterna;
 import com.fabioluisaf.alongamentos.usuarios.model.Usuario;
 import com.fabioluisaf.alongamentos.usuarios.repository.UsuarioRepository;
+import com.fabioluisaf.starter.identidade.IdentidadeExterna;
 
 import lombok.RequiredArgsConstructor;
 

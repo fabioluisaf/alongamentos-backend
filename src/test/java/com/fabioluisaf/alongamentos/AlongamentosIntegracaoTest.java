@@ -30,7 +30,7 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder;
 
-import com.fabioluisaf.alongamentos.usuarios.identidade.TailscaleProvedorIdentidade;
+import com.fabioluisaf.starter.identidade.TailscaleProvedorIdentidade;
 
 import tools.jackson.databind.ObjectMapper;
 

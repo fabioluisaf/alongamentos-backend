@@ -24,7 +24,10 @@ services:
       retries: 10
 
   alongamentos-api:
-    build: .
+    build:
+      context: .
+      secrets:
+        - maven_settings
     image: alongamentos-api:${VERSAO_APP:-latest}
     environment:
       SPRING_PROFILES_ACTIVE: dev
@@ -44,3 +47,7 @@ services:
 
 volumes:
   db-data:
+
+secrets:
+  maven_settings:
+    file: ~/.m2/settings.xml

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1
+- Respostas, erros, identidade, relógio e `EntidadeBase` passam a vir do `fab-io-spring-boot-starter` 1.0.0 (GitHub Packages), compartilhado com o gerenciador de gastos. Sem mudança no banco; as propriedades continuam em `api.*`.
+- Ganha os tratamentos de erro que só o gastos tinha: ordenação por campo inexistente (`?sort=`) responde 400 `ORDENACAO_INVALIDA` em vez de 500; data em formato errado no corpo responde `ERRO_DE_VALIDACAO` com `FORMATO_INVALIDO` no campo; arquivo acima do limite do servidor responde `ARQUIVO_MUITO_GRANDE`.
+- O log ao subir passa a ser `alongamentos versão X.Y.Z` (vem do `spring.application.name`).
+- O build precisa de login no GitHub Packages: `~/.m2/settings.xml` com o servidor `github` na máquina, o secret `PACKAGES_TOKEN` na Pipeline, e o `docker compose up --build` usa esse mesmo `settings.xml`.
+
 ## 1.3.0
 - Tempo estimado da rotina (`segundos`) conta 3 s por repetição nos exercícios por repetições, dobrando nos unilaterais. Antes eles contavam 0 s. Sem mudança no banco.
 
