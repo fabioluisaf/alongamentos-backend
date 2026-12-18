@@ -8,8 +8,9 @@ import org.springframework.context.annotation.Configuration;
 @Configuration(proxyBeanMethods = false)
 public class MultiTenancyConfig {
 
-	@Bean
-	HibernatePropertiesCustomizer resolvedorDeUsuario(UsuarioTenantResolver resolver) {
-		return propriedades -> propriedades.put(MultiTenancySettings.MULTI_TENANT_IDENTIFIER_RESOLVER, resolver);
-	}
+  @Bean
+  HibernatePropertiesCustomizer resolvedorDeUsuario(UsuarioTenantResolver resolver) {
+    return propriedades ->
+        propriedades.put(MultiTenancySettings.MULTI_TENANT_IDENTIFIER_RESOLVER, resolver);
+  }
 }

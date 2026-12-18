@@ -6,8 +6,8 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum Lados {
-	COMPLETO(1),
-	UNILATERAL(2);
+  COMPLETO(1),
+  UNILATERAL(2);
 
-	private final int execucoes;
+  private final int execucoes;
 }

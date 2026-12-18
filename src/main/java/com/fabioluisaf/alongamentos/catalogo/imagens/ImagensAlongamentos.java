@@ -5,7 +5,7 @@ import java.util.Set;
 
 public interface ImagensAlongamentos {
 
-	Set<String> disponiveis();
+  Set<String> disponiveis();
 
-	Optional<ImagemAlongamento> buscar(String codigo);
+  Optional<ImagemAlongamento> buscar(String codigo);
 }

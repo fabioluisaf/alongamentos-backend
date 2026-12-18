@@ -6,8 +6,8 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public enum Medida {
-	TEMPO(1),
-	REPETICOES(3);
+  TEMPO(1),
+  REPETICOES(3);
 
-	private final int segundosPorUnidade;
+  private final int segundosPorUnidade;
 }
