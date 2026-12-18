@@ -1,6 +1,7 @@
 package com.fabioluisaf.alongamentos;
 
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
@@ -335,6 +336,20 @@ class AlongamentosIntegracaoTest {
 				.andExpect(content().bytes(new byte[] { 1, 2, 3 }))
 				.andExpect(header().string("Cache-Control", "max-age=604800, private"));
 		mvc.perform(como(ana, get("/catalogo/sapo/imagem"))).andExpect(status().isNotFound());
+	}
+
+	@Test
+	void locationDaRotinaCriadaUsaOEnderecoEOPrefixoDoNginx() throws Exception {
+		mvc.perform(como(ana, post("/rotinas"))
+						.header("X-Forwarded-Proto", "https")
+						.header("X-Forwarded-Host", "fab.exemplo.ts.net")
+						.header("X-Forwarded-Prefix", "/api/alongamentos")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{"nome":"Manhã","itens":[{"alongamento":"pombo","meta":30}]}
+								"""))
+				.andExpect(status().isCreated())
+				.andExpect(header().string("Location", startsWith("https://fab.exemplo.ts.net/api/alongamentos/rotinas/")));
 	}
 
 	private <B extends AbstractMockHttpServletRequestBuilder<B>> B como(String login, B requisicao) {
